@@ -21,19 +21,36 @@
     /* Boy ve taşma burada kilitlenmez: iPhone'da ana ekrandan açılınca sayfa
        ekranın tamamını kaplamaz. Oyun kendi yerini kendisi ayarlar. */
     html, body { margin: 0; background: #050817; overscroll-behavior: none; }
-    /* Oyunun kendi açılış ekranıyla aynı ölçü ve yerde: geçişte hiçbir şey
-       zıplamaz. Tuğlalar oyun yüklendikçe tek tek yanar. Alçak ekranda simge
-       ile marka çakışmasın diye hepsi birlikte küçülür (--u). */
-    #splash { --u: min(1px, 100vh / 460); position: fixed; inset: 0; z-index: 2147482000; background: #050817; }
-    @supports (height: 1dvh) { #splash { --u: min(1px, 100dvh / 460); } }
-    #splash .art { position: absolute; left: 50%; top: 50%; width: calc(144 * var(--u)); height: calc(143.13 * var(--u)); margin: calc(-71.565 * var(--u)) 0 0 calc(-72 * var(--u)); }
-    #splash .art img { position: absolute; }
-    #splash .brick { opacity: 0.16; transition: opacity 260ms ease-out; }
-    #splash .brick.on { opacity: 1; animation: pop 320ms ease-out; }
-    #splash .brand { position: absolute; left: 50%; bottom: calc(60 * var(--u)); width: calc(137 * var(--u)); height: calc(80 * var(--u)); margin-left: calc(-68.5 * var(--u)); }
-    @keyframes pop { 40% { transform: translateY(calc(-7 * var(--u))) scale(1.08); } }
+    /* Oyunun kendi açılış ekranıyla aynı ölçü ve yerde (lib/ui/splash_cover.dart):
+       geçişte hiçbir şey zıplamaz. Ölçüler ekranın ortasındandır; dar ekranda
+       küçülür, genişte biraz büyür (--u). */
+    #splash { --u: min(1.6px, 100vw / 360, 100vh / 560); position: fixed; inset: 0; z-index: 2147482000; overflow: hidden;
+      background: url(splash/backdrop.webp) 50% calc(50% - 50 * var(--u)) / calc(960 * var(--u)) calc(940 * var(--u)) repeat-x, linear-gradient(#050817 50%, #09091a 50%); }
+    @supports (height: 1dvh) { #splash { --u: min(1.6px, 100vw / 360, 100dvh / 560); } }
+    #splash .art { position: absolute; left: 50%; top: 50%; }
+    #splash .art * { position: absolute; }
+    #splash .shadow { left: calc(-182 * var(--u)); top: calc(65 * var(--u)); width: calc(300 * var(--u)); height: calc(42 * var(--u));
+      background: radial-gradient(closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, .2) 50%, transparent); }
+    #splash .cannon { transform-origin: calc(-32 * var(--u) - var(--left)) calc(82 * var(--u) - var(--top)); animation: settle 1s linear; }
+    #splash canvas { left: calc(-255 * var(--u)); top: calc(-130 * var(--u)); width: calc(480 * var(--u)); height: calc(470 * var(--u)); }
+    /* Çok az yüksekten düşer, tekerinin üstünde hafifçe sallanıp durur. */
+    @keyframes settle {
+      0% { transform: translateY(calc(-14.0 * var(--u))) rotate(0.00deg); }
+      4% { transform: translateY(calc(-12.7 * var(--u))) rotate(0.00deg); }
+      8% { transform: translateY(calc(-8.7 * var(--u))) rotate(0.00deg); }
+      13% { transform: translateY(calc(0.0 * var(--u))) rotate(0.00deg); }
+      18% { transform: translateY(calc(0.0 * var(--u))) rotate(1.30deg); }
+      22.6% { transform: translateY(calc(0.0 * var(--u))) rotate(1.42deg); }
+      28% { transform: translateY(calc(0.0 * var(--u))) rotate(0.69deg); }
+      33% { transform: translateY(calc(0.0 * var(--u))) rotate(-0.11deg); }
+      41.8% { transform: translateY(calc(0.0 * var(--u))) rotate(-0.54deg); }
+      52% { transform: translateY(calc(0.0 * var(--u))) rotate(0.03deg); }
+      61% { transform: translateY(calc(0.0 * var(--u))) rotate(0.21deg); }
+      80% { transform: translateY(calc(0.0 * var(--u))) rotate(-0.08deg); }
+      100% { transform: translateY(calc(0.0 * var(--u))) rotate(0.00deg); }
+    }
   </style>
-  <link rel="stylesheet" href="splash/pieces.css">
+  <link rel="stylesheet" href="splash/cannon.css">
   <link rel="manifest" href="manifest.json">
   <script>
     // Ekranın en kenarından başlayan kaydırma önceki sayfaya götürmesin.
@@ -46,16 +63,10 @@
 <body>
   <div id="splash" aria-hidden="true">
     <div class="art">
-      <img class="brick r" src="splash/r.webp" alt="">
-      <img class="brick o" src="splash/o.webp" alt="">
-      <img class="brick y" src="splash/y.webp" alt="">
-      <img class="brick g" src="splash/g.webp" alt="">
-      <img class="brick c" src="splash/c.webp" alt="">
-      <img class="brick b" src="splash/b.webp" alt="">
-      <img class="paddle" src="splash/paddle.webp" alt="">
-      <img class="ball" src="splash/ball.webp" alt="">
+      <div class="shadow"></div>
+      <img class="cannon" src="splash/cannon.webp" alt="">
+      <canvas></canvas>
     </div>
-    <img class="brand" src="splash/brand.webp" alt="">
   </div>
     <script src="flutter_bootstrap.js" async></script>
 </body>

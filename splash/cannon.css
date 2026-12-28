@@ -1,0 +1,2 @@
+/* tool/blender/launch.py üretir; elle değiştirme. */
+#splash .cannon { --left: calc(-133.80 * var(--u)); --top: calc(-101.00 * var(--u)); left: var(--left); top: var(--top); width: calc(230.40 * var(--u)); height: calc(193.20 * var(--u)); }
