@@ -16982,8 +16982,9 @@ s=$.KX()
 A.Ou(a)
 if(b!==s.a.get(a))throw A.e(A.fC("Platform interfaces must not be implemented with `implements`"))},
 Vf:function Vf(){},
-Lz:function Lz(a){this.b=this.a=null
-this.c=a},
+Lz:function Lz(a){var _=this
+_.c=_.b=_.a=null
+_.d=a},
 LA:function LA(a,b){this.a=a
 this.b=b},
 Dw:function Dw(a,b,c,d,e){var _=this
@@ -58131,20 +58132,12 @@ A.Vf.prototype={
 Rd(a){$.KX().l(0,this,a)}}
 A.Lz.prototype={
 A2(a,b){return this.a7J(a,b)},
-a7J(a,b){var s=0,r=A.J(t.H),q=this,p,o,n
+a7J(a,b){var s=0,r=A.J(t.H),q=this,p
 var $async$A2=A.K(function(c,d){if(c===1)return A.G(d,r)
-for(;;)switch(s){case 0:o=new v.G.AudioContext()
-n=o.createGain()
-n.gain.value=0
-n.connect(o.destination)
-a.Z(0,new A.LA(q,o))
-p=o.createBufferSource()
-p.buffer=q.I2(o,b)
-p.loop=!0
-p.connect(n)
-p.start()
-q.b=n
-q.a=o
+for(;;)switch(s){case 0:p=new v.G.AudioContext()
+a.Z(0,new A.LA(q,p))
+q.b=q.I2(p,b)
+q.a=p
 return A.H(null,r)}})
 return A.I($async$A2,r)},
 I2(a,b){var s=a.createBuffer(1,b.length,22050)
@@ -58152,15 +58145,22 @@ s.copyToChannel(b,0)
 return s},
 lA(){var s=this.a
 if(s!=null&&!J.l(s.state,"running"))s.resume()},
-By(a){var s,r=this.b
-if(r==null)r=null
-else{s=a?1:0
-r.gain.value=s
-r=s}return r},
+By(a){var s,r,q=this,p=q.c
+if(p!=null)p.stop()
+q.c=null
+s=q.a
+r=q.b
+if(!a||s==null||r==null)return
+p=s.createBufferSource()
+p.buffer=r
+p.loop=!0
+p.connect(s.destination)
+p.start()
+q.c=p},
 A_(a,b){var s,r,q=this.a
 if(q==null)return
 s=q.createBufferSource()
-r=this.c.h(0,a)
+r=this.d.h(0,a)
 r.toString
 s.buffer=r
 s.playbackRate.value=b
@@ -58168,7 +58168,7 @@ s.connect(q.destination)
 s.start()}}
 A.LA.prototype={
 $2(a,b){var s=this.a,r=s.I2(this.b,b)
-s.c.l(0,a,r)
+s.d.l(0,a,r)
 return r},
 $S:365}
 A.Dw.prototype={
