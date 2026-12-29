@@ -50,7 +50,9 @@ self.fuseMessage = (() => {
     stroke(tip, last, '#CC9957', 5.5);
     stroke(tip, last, 'rgba(250,212,143,.7)', 1.6, -0.6, -1.2);
     pen.beginPath();
-    for (let i = tip + 0.5; i < last - 0.5; i += 0.9) {
+    // Örgü halata sabittir; uç yandıkça kaymaz.
+    for (let k = Math.ceil((tip + 0.5) / 0.9); k * 0.9 < last - 0.5; k++) {
+      const i = k * 0.9;
       const [x, y] = at(i), [ax, ay] = at(i - 0.5), [bx, by] = at(i + 0.5);
       const far = Math.hypot(bx - ax, by - ay) / 1.9, u = (bx - ax) / far, v = (by - ay) / far;
       pen.moveTo(x - u + v * 1.3, y - v - u * 1.3);
