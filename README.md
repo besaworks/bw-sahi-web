@@ -3,7 +3,7 @@
 ŞAHİ 1453 oyununun web yayın dosyaları.
 
 Bu depo yalnızca derlenmiş çıktıyı tutar
-(`flutter build web --release --wasm`).
+(`flutter build web --release --wasm --no-web-resources-cdn`).
 
 ## Lisans dosyasındaki e-posta adresleri
 
