@@ -8,9 +8,9 @@
   <meta name="description" content="3D brick breaker game">
     <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <!-- black-translucent olmaz: iOS o zaman oyunu bir çentik boyu kısa açar.
-       Bu ayar yalnızca ana ekrana eklenirken okunur. -->
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <!-- Oyun saatin ve pilin arkasına da uzanır; altta kalan boşluğu aşağıdaki
+       betik kapatır. Bu ayar yalnızca ana ekrana eklenirken okunur. -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ŞAHİ 1453">
   <link rel="apple-touch-icon" href="icons/Icon-maskable-192.png">
     <link rel="icon" type="image/png" href="favicon.png"/>
@@ -21,6 +21,9 @@
     /* Boy ve taşma burada kilitlenmez: iPhone'da ana ekrandan açılınca sayfa
        ekranın tamamını kaplamaz. Oyun kendi yerini kendisi ayarlar. */
     html, body { margin: 0; background: #050817; overscroll-behavior: none; }
+    /* Çentik payı; aşağıdaki betik buradan okur. */
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    html.short body, html.short #splash { height: var(--screen) !important; bottom: auto !important; }
     /* Oyunun kendi açılış ekranıyla aynı ölçü ve yerde (lib/ui/splash_cover.dart):
        geçişte hiçbir şey zıplamaz. Ölçüler ekranın ortasındandır; dar ekranda
        küçülür, genişte biraz büyür (--u). */
@@ -53,6 +56,25 @@
   <link rel="stylesheet" href="splash/cannon.css">
   <link rel="manifest" href="manifest.json">
   <script>
+    // iPhone, ana ekrandan açılan sayfanın boyunu çentik payı kadar kısa
+    // bildirir ve altta boşluk kalır. Yalnızca o durumda gerçek boy verilir.
+    if (navigator.standalone) {
+      const root = document.documentElement;
+      const told = Object.getOwnPropertyDescriptor(Element.prototype, 'clientHeight').get;
+      const height = () => {
+        const now = told.call(root);
+        const notch = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+        const short = innerWidth < now && notch > 0 && Math.abs(screen.height - now - notch) <= 1;
+        return short ? screen.height : now;
+      };
+      const fit = () => {
+        root.style.setProperty('--screen', `${height()}px`);
+        root.classList.toggle('short', height() > told.call(root));
+      };
+      Object.defineProperty(root, 'clientHeight', { get: height });
+      visualViewport.addEventListener('resize', fit);
+      fit();
+    }
     // Ekranın en kenarından başlayan kaydırma önceki sayfaya götürmesin.
     document.addEventListener('touchstart', (e) => {
       const x = e.touches[0]?.clientX;

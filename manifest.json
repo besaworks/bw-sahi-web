@@ -3,6 +3,7 @@
   "short_name": "ŞAHİ 1453",
   "start_url": ".",
   "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
   "background_color": "#050817",
   "theme_color": "#050817",
   "description": "3D brick breaker game",
